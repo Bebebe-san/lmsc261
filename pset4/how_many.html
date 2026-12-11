@@ -34,11 +34,11 @@
         let startAngle = Math.PI * 2;
         let endAngle = startAngle + Math.PI * 2;
         ctx.beginPath();
-        ctx.arc(450,  
-        150, 
-        100,
-        0,
-        Math.PI * 2,
+        ctx.arc(xPos,
+                yPos,
+                radius,
+                startAngle,  // 3 PM
+                endAngle, 
                 false);
 
         ctx.lineWidth = Math.PI * 2;
@@ -47,4 +47,4 @@
         ctx.stroke();
     }
 
-</script>
+</script> 

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<body>
+    <canvas width="600" height="600" id="canvas" style="width: 600px; height: 600px;"></canvas>
+</body>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width *= dpr, canvas.height *= dpr;
+    ctx.scale(dpr, dpr);
+
+
+   // background
+    ctx.fillStyle = "lightblue";
+    ctx.fillRect(0, 0, w, h);
+
+    // coordinates
+    const center = [w / 2, h / 2];
+    const cx = center[0], cy = center[1];
+    const radius = w * 0.32;
+    const eyeRadius = w * 0.024;
+
+    // draw face
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = "orange";
+    ctx.fill();
+    ctx.strokeStyle = "black";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    // draw left eye
+    ctx.beginPath();
+    ctx.arc(cx - radius * 0.35,
+            cy - radius * 0.15,
+            eyeRadius, 0, Math.PI * 2);
+    ctx.fillStyle = "black";
+    ctx.fill();
+
+    // draw right eye
+    ctx.beginPath();
+    ctx.arc(cx + radius * 0.35,
+            cy - radius * 0.15,
+            eyeRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // draw mouth
+    ctx.beginPath();
+    ctx.arc(cx,
+            cy + radius * 0.05,
+            radius * 0.25,
+            0.15,
+            Math.PI - 0.15);
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.stroke();
+ 
+    
+    let radiusB = w * 0.43;
+    for(let i = 0; i < 20; i++){
+        let angle = Math.PI * 2 * i / 20
+
+        ctx.beginPath();
+        ctx.arc(w / 2 + Math.cos(angle) * radiusB, 
+                h / 2 + Math.sin(angle) * radiusB,
+                10, 
+                0, 
+                Math.PI * 2, 
+                false)
+        ctx.fillStyle = "orange"
+        ctx.fill()
+    }
+
+</script>
